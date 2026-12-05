@@ -451,7 +451,7 @@ def test_registration_creates_role_account_and_signs_user_in(client: TestClient)
         "name": "New Landlord",
         "email": "new-landlord@example.co.ke",
         "phone": "0712345678",
-        "password": "NewLandlordPass123",
+        "password": "Tenant88",
         "role": "landlord",
     }
     response = client.post("/api/v1/auth/register", json=registration)
@@ -475,6 +475,8 @@ def test_registration_creates_role_account_and_signs_user_in(client: TestClient)
 
     duplicate = client.post("/api/v1/auth/register", json=registration)
     assert duplicate.status_code == 409
+    short_registration = {**registration, "email": "short-password@example.co.ke", "password": "Tenant8"}
+    assert client.post("/api/v1/auth/register", json=short_registration).status_code == 422
 
 
 def test_otp_is_required_single_use_and_limited_to_five_attempts(client: TestClient, monkeypatch):

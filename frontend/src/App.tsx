@@ -366,7 +366,7 @@ function Login({ onLogin, onBack, initialRegistering, theme, onToggleTheme }: {
               }}><option value="landlord">Landlord</option><option value="agency">Agency</option><option value="tenant">Tenant</option></select></label>
             </>}
             <label>Email address<input value={email} onChange={(event) => setEmail(event.target.value)} type="email" autoComplete="username" placeholder="you@company.co.ke" required autoFocus /></label>
-            <label>Password<input value={password} onChange={(event) => setPassword(event.target.value)} type="password" autoComplete={registering ? "new-password" : "current-password"} placeholder={registering ? "At least 10 characters" : "Enter your password"} minLength={registering ? 10 : undefined} required /></label>
+            <label>Password<input value={password} onChange={(event) => setPassword(event.target.value)} type="password" autoComplete={registering ? "new-password" : "current-password"} placeholder={registering ? "At least 8 characters" : "Enter your password"} minLength={registering ? 8 : undefined} required /></label>
             <button className="button button-primary button-wide" disabled={submitting}>{submitting ? registering ? "Creating account…" : "Checking password…" : registering ? "Create account" : "Continue"} <ArrowRight size={16} /></button>
             <p className="login-help">{registering ? "Already registered?" : "New to RentSoko?"} <button type="button" className="auth-toggle" onClick={() => { setError(""); setRegistering((current) => !current); }}>{registering ? "Sign in" : "Create an account"}</button></p>
           </>}
@@ -646,7 +646,7 @@ function RecordForm({ resource, role, rows, initial, onClose, onSave }: {
                 type={field.type ?? "text"} value={values[field.name] ?? ""}
                 onChange={(event) => update(field.name, event.target.value)}
                 required={field.required} min={field.min} max={field.max} step={field.step}
-                minLength={field.type === "password" ? 10 : undefined}
+                minLength={field.type === "password" ? 8 : undefined}
                 autoComplete={field.type === "password" ? "new-password" : undefined}
               />}
             </label>
@@ -683,7 +683,7 @@ function AccountPage() {
       <section className="form-card password-card"><div className="card-heading"><div className="card-icon"><Shield size={16} /></div><div><h2>Update your sign-in details</h2><p>Your current password is needed to confirm this change.</p></div></div>
         <form className="record-form" onSubmit={submit}>
           <label>Current password<input type="password" required autoComplete="current-password" value={currentPassword} onChange={(event) => setCurrentPassword(event.target.value)} /></label>
-          <label>New password<input type="password" required minLength={10} autoComplete="new-password" value={newPassword} onChange={(event) => setNewPassword(event.target.value)} /></label>
+          <label>New password<input type="password" required minLength={8} autoComplete="new-password" value={newPassword} onChange={(event) => setNewPassword(event.target.value)} /></label>
           <button className="button button-primary" disabled={saving}>{saving ? "Updating…" : "Update password"} <ArrowRight size={15} /></button>
         </form>
       </section>
