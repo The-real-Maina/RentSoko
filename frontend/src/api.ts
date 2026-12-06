@@ -12,6 +12,19 @@ export type Dashboard = {
   currency: string;
   recent_payments: Row[];
   payment_summary: { status: string; count: number; amount: number }[];
+  tenant_rent_accounts: {
+    lease_id: string;
+    property_name: string;
+    unit_number: string;
+    monthly_rent: number;
+    rent_due_day: number;
+    rent_due_date: string | null;
+    charges_to_date: number;
+    paid_to_date: number;
+    balance: number;
+    credit: number;
+    status: string;
+  }[];
 };
 
 export function getToken() {

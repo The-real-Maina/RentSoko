@@ -48,6 +48,20 @@ button { cursor: pointer; }
 .breadcrumb > span { color: #c4ccc7; padding: 0 8px; }
 .topbar-right { display: flex; align-items: center; gap: 12px; color: #77847c; font-size: 12px; }
 .topbar-avatar { width: 29px; height: 29px; background: #eaf1ec; color: #276344; font-size: 12px; }
+.notification-control { position: relative; }
+.notification-button { position: relative; display: grid; place-items: center; width: 34px; height: 34px; border: 1px solid var(--line); border-radius: 7px; color: #52645a; background: transparent; }
+.notification-button:hover { background: var(--paper); }
+.notification-count { position: absolute; top: -6px; right: -6px; min-width: 17px; height: 17px; display: grid; place-items: center; border: 2px solid white; border-radius: 10px; padding: 0 3px; color: white; background: #b94d42; font-size: 9px; font-weight: 700; }
+.notification-menu { position: absolute; z-index: 20; top: calc(100% + 10px); right: 0; width: min(360px, calc(100vw - 28px)); max-height: 430px; overflow-y: auto; border: 1px solid var(--line); border-radius: 9px; background: var(--white); box-shadow: 0 12px 35px #0e201625; color: var(--ink); }
+.notification-menu-head { display: flex; align-items: center; justify-content: space-between; padding: 13px 15px; border-bottom: 1px solid var(--line); }
+.notification-menu-head strong { font-size: 13px; }
+.notification-item { width: 100%; display: flex; flex-direction: column; gap: 5px; padding: 12px 15px; border: 0; border-bottom: 1px solid var(--line); color: var(--muted); background: transparent; text-align: left; }
+.notification-item:hover, .notification-item.unread { background: #f0f5f0; }
+.notification-item strong { color: var(--ink); font-size: 12px; }
+.notification-item span { font-size: 12px; line-height: 1.45; }
+.notification-item small { color: var(--muted); font-size: 10px; }
+.notification-empty, .notification-error { padding: 16px; color: var(--muted); font-size: 12px; }
+.notification-error { color: #983d35; }
 .mobile-menu { display: none; border: 0; background: transparent; color: #34443b; padding: 5px; }
 .page-content { max-width: 1500px; margin: auto; padding: 34px 42px 55px; }
 .page-heading { display: flex; align-items: flex-end; justify-content: space-between; gap: 20px; margin-bottom: 24px; }
@@ -64,6 +78,10 @@ h1, h2, p { margin-top: 0; }
 .button-quiet:hover { background: #f6f8f6; }
 .button-wide { width: 100%; }
 .stat-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+.statement-stat-grid { grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); }
+.statement-filters { display: flex; justify-content: flex-end; gap: 12px; margin-bottom: 20px; }
+.statement-filters label { display: flex; align-items: center; gap: 8px; color: var(--muted); font-size: 12px; font-weight: 600; }
+.statement-filters select { min-height: 36px; border: 1px solid var(--line); border-radius: 5px; padding: 0 9px; color: var(--ink); background: var(--white); }
 .stat-card { min-width: 0; padding: 16px 17px 15px; border: 1px solid var(--line); border-radius: 8px; background: var(--white); }
 .stat-top { display: flex; align-items: center; justify-content: space-between; gap: 7px; }
 .stat-icon { width: 28px; height: 28px; flex: 0 0 auto; border-radius: 7px; display: grid; place-items: center; }
@@ -86,6 +104,18 @@ h1, h2, p { margin-top: 0; }
 .section-heading .muted { font-size: 12px; }
 .section-heading.compact { margin: 2px 0 11px; }
 .section-heading.compact h2 { font-size: 15px; }
+.tenant-rent-section { margin-top: 20px; }
+.tenant-rent-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 12px; }
+.tenant-rent-card { padding: 16px; border: 1px solid var(--line); border-radius: 8px; background: var(--white); }
+.tenant-rent-card-head, .tenant-rent-card-foot { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.tenant-rent-card-head > div { display: flex; flex-direction: column; gap: 5px; min-width: 0; }
+.tenant-rent-card-head strong { overflow: hidden; color: var(--ink); font-size: 13px; text-overflow: ellipsis; white-space: nowrap; }
+.tenant-rent-card-head span, .tenant-rent-card-foot > span { color: var(--muted); font-size: 11px; }
+.tenant-rent-values { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; padding: 16px 0; margin: 14px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.tenant-rent-values > div { display: flex; flex-direction: column; gap: 4px; }
+.tenant-rent-values span { color: var(--muted); font-size: 10px; }
+.tenant-rent-values strong { color: var(--ink); font-size: 13px; }
+.tenant-rent-card-foot .button { min-height: 34px; padding: 0 10px; font-size: 11px; }
 .table-card { background: white; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
 .table-scroll { overflow-x: auto; }
 table { width: 100%; border-collapse: collapse; white-space: nowrap; }
@@ -95,6 +125,7 @@ tbody tr:last-child td { border-bottom: 0; }
 td strong { color: #2a3931; font-weight: 600; }
 .align-right { text-align: right; }
 .subtle { color: #9ba59f; }
+.table-long-text { display: block; max-width: 280px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .status-pill { display: inline-block; padding: 4px 8px; border-radius: 20px; font-size: 11px; font-weight: 600; text-transform: capitalize; }
 .status-pill.paid { color: #317052; background: #eaf5ee; }
 .status-pill.pending { color: #9a7539; background: #fbf3e6; }
@@ -121,8 +152,9 @@ td strong { color: #2a3931; font-weight: 600; }
 .card-heading p { margin: 0; color: #929d96; font-size: 12px; }
 .record-form { display: flex; flex-direction: column; gap: 13px; }
 .record-form label, .login-box label { display: flex; flex-direction: column; gap: 6px; color: #536159; font-size: 13px; font-weight: 600; }
-.record-form input, .record-form select, .login-box input, .login-box select { width: 100%; height: 42px; border: 1px solid #e2e8e3; border-radius: 5px; padding: 0 10px; outline: none; color: #2e3b34; background: #fff; font-size: 14px; }
-.record-form input:focus, .record-form select:focus, .login-box input:focus, .login-box select:focus { border-color: #75a68c; box-shadow: 0 0 0 3px #1c6a4d12; }
+.record-form input, .record-form select, .record-form textarea, .login-box input, .login-box select { width: 100%; min-height: 42px; border: 1px solid #e2e8e3; border-radius: 5px; padding: 9px 10px; outline: none; color: #2e3b34; background: #fff; font-size: 14px; }
+.record-form textarea { min-height: 100px; resize: vertical; font: inherit; }
+.record-form input:focus, .record-form select:focus, .record-form textarea:focus, .login-box input:focus, .login-box select:focus { border-color: #75a68c; box-shadow: 0 0 0 3px #1c6a4d12; }
 .required { color: #b46c45; }
 .form-note { padding: 10px; border-radius: 5px; color: #738178; background: #f5f7f5; font-size: 12px; line-height: 1.55; }
 .modal-backdrop { position: fixed; inset: 0; z-index: 10; display: flex; justify-content: flex-end; background: #10191466; }
@@ -510,6 +542,13 @@ td strong { color: #2a3931; font-weight: 600; }
 :root[data-theme="dark"] .mobile-menu { color: var(--ink); }
 :root[data-theme="dark"] .breadcrumb, :root[data-theme="dark"] .topbar-right { color: var(--muted); }
 :root[data-theme="dark"] .topbar-avatar { color: #a9e3bf; background: #2e4a39; }
+:root[data-theme="dark"] .notification-button { border-color: var(--line); color: var(--ink); }
+:root[data-theme="dark"] .notification-count { border-color: var(--white); }
+:root[data-theme="dark"] .notification-item:hover,
+:root[data-theme="dark"] .notification-item.unread { background: #25362c; }
+:root[data-theme="dark"] .notification-error { color: #edaaa0; }
+:root[data-theme="dark"] .tenant-rent-card { border-color: var(--line); }
+:root[data-theme="dark"] .tenant-rent-values { border-color: var(--line); }
 :root[data-theme="dark"] .welcome-strip { border-color: #32473a; background: #203229; }
 :root[data-theme="dark"] .welcome-strip p,
 :root[data-theme="dark"] .stat-note,
@@ -526,6 +565,7 @@ td strong { color: #2a3931; font-weight: 600; }
 :root[data-theme="dark"] .login-box label { color: #c3d0c7; }
 :root[data-theme="dark"] .record-form input,
 :root[data-theme="dark"] .record-form select,
+:root[data-theme="dark"] .record-form textarea,
 :root[data-theme="dark"] .login-box input,
 :root[data-theme="dark"] .login-box select {
   border-color: #3a4940;

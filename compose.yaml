@@ -1,4 +1,11 @@
 services:
+  mailpit:
+    image: axllent/mailpit:latest
+    ports:
+      - "127.0.0.1:1025:1025"
+      - "127.0.0.1:8025:8025"
+    restart: unless-stopped
+
   db:
     image: postgres:17-alpine
     environment:
@@ -22,9 +29,17 @@ services:
     environment:
       DATABASE_URL: postgresql+psycopg://rentsoko:local-dev-only-change-before-deploy@db:5432/rentsoko
       FRONTEND_ORIGINS: http://localhost:8080
+      SMTP_HOST: mailpit
+      SMTP_PORT: 1025
+      SMTP_USERNAME: ""
+      SMTP_PASSWORD: ""
+      SMTP_FROM_EMAIL: otp@rentsoko.local
+      SMTP_STARTTLS: "false"
     depends_on:
       db:
         condition: service_healthy
+      mailpit:
+        condition: service_started
     restart: unless-stopped
 
   web:
